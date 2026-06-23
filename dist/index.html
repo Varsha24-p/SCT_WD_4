@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CraftTask | Premium Task Manager</title>
+  <!-- SEO & Meta -->
+  <meta name="description" content="Manage your tasks with CraftTask - a premium, aesthetic, and responsive to-do application. Organize custom lists, set due dates and times, prioritize, and track progress.">
+  <meta name="theme-color" content="#0f172a">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- CSS -->
+  
+  <!-- Lucide Icons (CDN) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script type="module" crossorigin src="/assets/index-DqfGIaeR.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-Bsxdz832.css">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-icon">
+            <i class="lucide-sparkles"></i>
+          </div>
+          <span>CraftTask</span>
+        </div>
+        <button class="close-sidebar-btn" id="close-sidebar-btn" aria-label="Close Sidebar">
+          <i class="lucide-x"></i>
+        </button>
+      </div>
+      
+      <!-- Stats Panel -->
+      <div class="sidebar-stats-card">
+        <div class="stats-header">
+          <span>Overall Progress</span>
+          <span id="overall-progress-text">0%</span>
+        </div>
+        <div class="progress-bar-container">
+          <div class="progress-bar-fill" id="overall-progress-fill" style="width: 0%"></div>
+        </div>
+        <div class="stats-counters">
+          <div class="stat-item">
+            <span class="stat-num" id="stat-completed-count">0</span>
+            <span class="stat-label">Done</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num" id="stat-pending-count">0</span>
+            <span class="stat-label">Active</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Quick Navigation / Filters -->
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Views</div>
+        <ul class="nav-list">
+          <li>
+            <button class="nav-link active" data-view-id="all" id="nav-all">
+              <i class="lucide-layers"></i>
+              <span>All Tasks</span>
+              <span class="badge" id="badge-all">0</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-link" data-view-id="today" id="nav-today">
+              <i class="lucide-calendar-days"></i>
+              <span>Today</span>
+              <span class="badge warning" id="badge-today">0</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-link" data-view-id="upcoming" id="nav-upcoming">
+              <i class="lucide-calendar-clock"></i>
+              <span>Upcoming</span>
+              <span class="badge" id="badge-upcoming">0</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-link" data-view-id="important" id="nav-important">
+              <i class="lucide-bookmark"></i>
+              <span>Important</span>
+              <span class="badge danger" id="badge-important">0</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+      
+      <!-- Custom Lists Section -->
+      <div class="sidebar-lists-section">
+        <div class="lists-header">
+          <span class="nav-section-title">My Lists</span>
+          <button class="add-list-btn" id="add-list-btn" title="Create New List" aria-label="Create New List">
+            <i class="lucide-plus"></i>
+          </button>
+        </div>
+        <ul class="custom-lists-container" id="custom-lists-container">
+          <!-- Dynamic Lists Inserted Here -->
+        </ul>
+      </div>
+
+      <!-- Footer Info -->
+      <div class="sidebar-footer">
+        <p>SkillCraft Technology</p>
+        <span class="version">v1.0.0</span>
+      </div>
+    </aside>
+    
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Top Bar / Navigation Control -->
+      <header class="main-header">
+        <div class="header-left">
+          <button class="menu-btn" id="menu-btn" aria-label="Open Menu">
+            <i class="lucide-menu"></i>
+          </button>
+          <div class="title-area">
+            <h1 class="list-title" id="current-list-title">All Tasks</h1>
+            <p class="list-subtitle" id="current-list-subtitle">Your productivity hub</p>
+          </div>
+        </div>
+        <div class="header-right">
+          <!-- Search Bar -->
+          <div class="search-box">
+            <i class="lucide-search search-icon"></i>
+            <input type="text" id="search-input" placeholder="Search tasks..." aria-label="Search tasks">
+            <button id="clear-search-btn" class="clear-search" style="display: none;" aria-label="Clear search">
+              <i class="lucide-x"></i>
+            </button>
+          </div>
+          <!-- Add Task Button Header -->
+          <button class="btn btn-primary" id="header-add-task-btn">
+            <i class="lucide-plus-circle"></i>
+            <span>Add Task</span>
+          </button>
+        </div>
+      </header>
+      
+      <!-- Control Panel (Filter / Sort) -->
+      <section class="control-panel">
+        <div class="filter-tabs">
+          <button class="filter-tab active" data-filter="all" id="filter-all-tab">All</button>
+          <button class="filter-tab" data-filter="active" id="filter-active-tab">Active</button>
+          <button class="filter-tab" data-filter="completed" id="filter-completed-tab">Completed</button>
+        </div>
+        
+        <div class="sort-controls">
+          <label for="sort-select">Sort by:</label>
+          <div class="select-wrapper">
+            <select id="sort-select" aria-label="Sort tasks">
+              <option value="dueDate-asc">Due Date (Soonest)</option>
+              <option value="dueDate-desc">Due Date (Latest)</option>
+              <option value="priority-desc">Priority (High to Low)</option>
+              <option value="priority-asc">Priority (Low to High)</option>
+              <option value="createdAt-desc" selected>Date Added (Newest)</option>
+              <option value="createdAt-asc">Date Added (Oldest)</option>
+            </select>
+            <i class="lucide-chevron-down select-arrow"></i>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Tasks List View -->
+      <section class="tasks-section">
+        <div class="tasks-list" id="tasks-list-container">
+          <!-- Dynamic Task Cards Inserted Here -->
+        </div>
+        
+        <!-- Empty State Container -->
+        <div class="empty-state" id="empty-state" style="display: none;">
+          <div class="empty-state-icon">
+            <i class="lucide-clipboard-check"></i>
+          </div>
+          <h3>All caught up!</h3>
+          <p>Create a task to get started on your goals today.</p>
+          <button class="btn btn-primary" id="empty-state-add-btn">
+            <i class="lucide-plus"></i>
+            <span>Create Task</span>
+          </button>
+        </div>
+      </section>
+      
+    </main>
+    
+  </div>
+
+  <!-- Task Dialog (Add / Edit Modal) -->
+  <div class="modal-overlay" id="task-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-title">Add Task</h2>
+        <button class="close-modal-btn" id="close-modal-btn" aria-label="Close modal">
+          <i class="lucide-x"></i>
+        </button>
+      </div>
+      <form id="task-form" autocomplete="off">
+        <!-- Hidden input for task editing id -->
+        <input type="hidden" id="task-edit-id">
+        
+        <div class="form-group">
+          <label for="task-title">Title <span class="required">*</span></label>
+          <input type="text" id="task-title" placeholder="What needs to be done?" required maxlength="80">
+        </div>
+        
+        <div class="form-group">
+          <label for="task-desc">Description</label>
+          <textarea id="task-desc" placeholder="Add some details..." rows="3" maxlength="250"></textarea>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group col">
+            <label for="task-list-select">List/Category</label>
+            <div class="select-wrapper">
+              <select id="task-list-select">
+                <!-- Dynamic options generated from lists state -->
+              </select>
+              <i class="lucide-chevron-down select-arrow"></i>
+            </div>
+          </div>
+          
+          <div class="form-group col">
+            <label>Priority</label>
+            <div class="priority-options">
+              <label class="priority-option low">
+                <input type="radio" name="priority" value="low" checked>
+                <span>Low</span>
+              </label>
+              <label class="priority-option medium">
+                <input type="radio" name="priority" value="medium">
+                <span>Medium</span>
+              </label>
+              <label class="priority-option high">
+                <input type="radio" name="priority" value="high">
+                <span>High</span>
+              </label>
+            </div>
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group col">
+            <label for="task-due-date">Due Date</label>
+            <div class="input-icon-wrapper">
+              <i class="lucide-calendar input-icon"></i>
+              <input type="date" id="task-due-date">
+            </div>
+          </div>
+          
+          <div class="form-group col">
+            <label for="task-due-time">Due Time</label>
+            <div class="input-icon-wrapper">
+              <i class="lucide-clock input-icon"></i>
+              <input type="time" id="task-due-time">
+            </div>
+          </div>
+        </div>
+        
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancel-task-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="save-task-btn">Save Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- List Creator Modal (Add/Edit List) -->
+  <div class="modal-overlay" id="list-modal" role="dialog" aria-modal="true" aria-labelledby="list-modal-title">
+    <div class="modal-card modal-small">
+      <div class="modal-header">
+        <h2 id="list-modal-title">Create List</h2>
+        <button class="close-modal-btn" id="close-list-modal-btn" aria-label="Close modal">
+          <i class="lucide-x"></i>
+        </button>
+      </div>
+      <form id="list-form" autocomplete="off">
+        <input type="hidden" id="list-edit-id">
+        <div class="form-group">
+          <label for="list-name">List Name <span class="required">*</span></label>
+          <input type="text" id="list-name" placeholder="e.g. Work, Shopping, Personal..." required maxlength="25">
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancel-list-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="save-list-btn">Create</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- JS Logic -->
+</body>
+</html>
